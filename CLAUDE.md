@@ -25,11 +25,11 @@ This is a **portable MINT workspace** — a subset of the full MINT-Projects wor
 - Session management (start/end/suspend)
 - Portable skills (planning, coordination, writing style)
 - Session logging structure
+- **Google API integration** (if configured — see below)
 
 **What you DON'T have** (compared to local Minty):
 - Notion API access (no task management)
 - Slack API access (no posting/reading)
-- Gmail/calendar integration
 - LanceDB corpus search
 - Local file system outside this repo
 
@@ -45,6 +45,7 @@ Workspace root: `Cloud-MINT-Projects/`
 |:---|:---|
 | `.claude/commands/` | Slash command protocols |
 | `.claude/skills/` | Learned agent skills |
+| `scripts/` | Google API helper scripts |
 | `sessions/` | Agent session logs (active/ and completed/) |
 | `projects/` | Working project directories (create as needed) |
 
@@ -187,6 +188,53 @@ In cloud mode, outputs may need to be:
 - Sent via alternative channels
 
 Always clarify with Seth how he wants outputs delivered.
+
+---
+
+## 11. Google API Integration
+
+If configured, you have access to Gmail, Calendar, and Drive via Python scripts.
+
+### Check if configured
+
+```bash
+ls .google_token.json 2>/dev/null && echo "Configured" || echo "Not configured"
+```
+
+### Available Commands
+
+**Drive** (search and read files):
+```bash
+python3 scripts/drive_helper.py search "research paper"
+python3 scripts/drive_helper.py read <file_id>
+python3 scripts/drive_helper.py tree --depth 2
+```
+
+**Gmail** (read emails):
+```bash
+python3 scripts/gmail_helper.py inbox --limit 5
+python3 scripts/gmail_helper.py search "from:collaborator"
+python3 scripts/gmail_helper.py read <message_id>
+```
+
+**Calendar** (read events):
+```bash
+python3 scripts/calendar_helper.py today
+python3 scripts/calendar_helper.py upcoming --days 7
+```
+
+### If NOT configured
+
+If `.google_token.json` doesn't exist, these scripts won't work. Options:
+1. Ask Seth to configure (see `scripts/SETUP.md`)
+2. Ask Seth to paste/upload the content you need
+3. Work without Google access
+
+### Usage Pattern
+
+1. **Check availability** at session start
+2. **Use for context gathering** — search Drive for research files, check calendar for context
+3. **Fall back gracefully** — if not configured, ask Seth for alternatives
 
 ---
 
